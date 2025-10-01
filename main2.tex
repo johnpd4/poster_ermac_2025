@@ -1,0 +1,200 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Dreuw & Deselaer's Poster
+% LaTeX Template
+% Version 1.0 (11/04/13)
+%
+% Created by:
+% Philippe Dreuw and Thomas Deselaers
+% http://www-i6.informatik.rwth-aachen.de/~dreuw/latexbeamerposter.php
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[final,hyperref={pdfpagelabels=false}]{beamer}
+\setbeamerfont{block body}{family=\Lato,size={\fontsize{28}{36}}}
+
+\usepackage[orientation=portrait,size=a1,scale=1.4]{beamerposter} % Use the beamerposter package for laying out the poster with a portrait orientation and an a0 paper size
+
+
+\usepackage[a1paper, margin=1cm]{geometry}
+\usetheme{GeoURV} % Use the GeoURV theme supplied with this template
+
+\usepackage[portuguese]{babel} % English language/hyphenation
+
+%\usepackage{apacite}
+\usepackage{natbib}
+\usepackage{amsmath,amsthm,amssymb,latexsym} % For including math equations, theorems, symbols, etc
+\usepackage{lipsum}
+
+%\usepackage{times}\usefonttheme{professionalfonts}  % Uncomment to use Times as the main font
+%\usefonttheme[onlymath]{serif} % Uncomment to use a Serif font within math environments
+
+\boldmath % Use bold for everything within the math environment
+
+\usepackage{booktabs} % Top and bottom rules for tables
+
+\graphicspath{{figures/}} % Location of the graphics files
+\usepackage{ragged2e}
+\usepackage{subfigure}
+
+\input{metadata2.tex}
+
+\begin{document}
+
+\begin{frame}[t] % The whole poster is enclosed in one beamer frame
+
+\begin{columns}[t] % The whole poster consists of two major columns, each of which can be subdivided further with another \begin{columns} block - the [t] argument aligns each column's content to the top
+
+\begin{column}{.02\textwidth}\end{column} % Empty spacer column
+
+\begin{column}{.465\textwidth} % The first column
+
+
+%--------------
+% INTRODUCCIÓ
+%--------------
+\begin{block}{Introdução}
+    \justifying{Este trabalho tem como objetivo desenvolver um aplicativo interativo em Shiny \cite{shiny} para visualização de dados meteorológicos, a fim de auxiliar agentes públicos na identificação de padrões climáticos, áreas de risco e na tomada de decisões para prevenção de desastres e formulação de políticas de adaptação climática.
+    
+    }
+\end{block}
+\vspace{-1cm}
+
+%-------------
+% METODOLOGIA
+%-------------
+\begin{block}{Metodologia}
+    \justifying{
+    Para o desenvolvimento do aplicativo foi usada a linguagem R (4.4.2) em conjunto com a IDE RStudio (2024.09.1+394), e o pacote shiny (1.9.1).
+
+    Os dados usados para esse aplicativo de Shiny retirados do site \href{https://tempo.inmet.gov.br/TabelaEstacoes/A001}{Estações Meterológicas Automatizadas do INMET}\cite{INMET_2025}, que disponibiliza dados de temperatura, umidade, ponto do orvalho, pressão, vento, radiação e chuva de hora em hora. No site do INMET, também pode ser acessado um \href{https://portal.inmet.gov.br/dadoshistoricos}{acervo de dados históricos} disponibilizando dados desde o ano 2000. Nos dados mais atualizados temos disponíveis 44 estações meteorológicas dentro do Rio Grande do Sul.
+    }
+\end{block}
+\vspace{-1cm}
+
+\begin{block}{Resultado}
+
+    \justifying{
+    
+    O aplicativo têm diversos controles:
+    
+    \begin{itemize}
+        \item Selecão das variáveis que se deseja visualizar
+        \item Seleção dos períodos de tempos a serem visualizados
+        \item Remoção de qualquer estação ou subconjunto de estações
+    \end{itemize}
+    
+    }
+    
+    \begin{figure}
+    \includegraphics[width=0.8\textwidth]{ermac_poster_2025/figures/app_inteiro.png}
+    \caption{Imagem da página inicial do aplicativo}
+    \label{figura_app_inteiro}
+    \end{figure}
+
+\end{block}
+\vspace{-1.4cm}
+
+
+\begin{block}{Krigagem}
+    \justifying{
+    Temos um gráfico duplo de krigagem \cite{gstat1}, com um elemento feito com os pacotes leaflet \cite{leaflet} e leafsync. O leaflet permite adicionar um mapa de javascript, além de marcadores com "pop-ups" com informações extras. O primeiro gráfico de krigagem é fixo como um gráfico de chuva, enquando o segundo tem uma variável mutável pelos controles.
+    }
+
+    \begin{figure}
+    \includegraphics[width=0.8\textwidth]{ermac_poster_2025/figures/krigagem.png}
+    \caption{Imagem dos gráficos de krigagem}
+    \label{figura_krigagem}
+    \end{figure}
+
+\end{block}
+\vspace{-0.7cm}
+
+\end{column} % End of the first column
+
+\begin{column}{.03\textwidth}\end{column} % Empty column
+
+\begin{column}{.465\textwidth} % The second column
+
+\begin{block}{Estatísticas importantes}
+    \justifying{
+    Na página principal temos um conjunto de caixas que mostram estatísticas importantes, como chuva, vento, temperatura e umidade médias, além da rajada de vento mais forte e a maior amplitude térmica dentre as estações na data selecionada.
+    }
+    \begin{figure}
+    \includegraphics[width=0.9\textwidth]{ermac_poster_2025/figures/stats_importantes.png}
+    \caption{Estatísticas Importantes}
+    \label{figura_stats}
+    \end{figure}
+    
+\end{block}
+\vspace{-1cm}
+
+\begin{block}{Gráfico de Séries Temporais}
+    \justifying{
+    O gráfico de séries temporais do aplicativo mostra a mudança dos valores de chuva e uma segunda variável novamente, selecionável pelos controles.
+    }
+
+    \begin{figure}
+    \includegraphics[width=0.63\textwidth]{ermac_poster_2025/figures/grafico_series.png}
+    \caption{Gráfico de Séries temporais}
+    \label{figura_series}
+    \end{figure}
+    
+\end{block}
+\vspace{-1cm}
+
+\begin{block}{Controles}
+\justifying{
+Nos controles pode-se escolher qual unidade de tempo deseja-se visualizar. Também pode-se selecionar um momento no tempo para ser o tempo inicial do gráfico de séries temporais. Os controles ademais permitem selecionar ou desselecionar qualquer número arbritrário de estações para serem retiradas.
+}
+%Os controles do aplicativo foram projetados para dar ao usuário flexibilidade para a exploração dos dados, pois a visualização deles é importante para disseminação de informação e entendimento de meteorologia  no estado do Rio Grande do Sul.
+
+\end{block}
+
+%------------
+% DISCUSSIÓ
+%------------
+\vspace{-1.4cm}
+\begin{block}{Conclusão}
+\justifying{
+
+Espera-se que esse aplicativo possa auxiliar agentes públicos na identificação de padrões climáticos, áreas de risco e na tomada de decisões para prevenção de desastres e formulação de políticas de adaptação climática. Essas informações podem ajudar nas políticas distribuição de recursos para prevenções de desastres.
+
+}
+\end{block}
+
+%-------------
+% REFERÈNCIES
+%-------------
+\vspace{-0.7cm}
+
+\begin{block}{Referências}
+        
+%\nocite{*} % Insert publications even if they are not cited in the poster
+
+\renewcommand*{\bibfont}{\footnotesize}
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+
+\end{block}
+
+%----------------------------------------------------------------------------------------
+
+\end{column} % End of the second column
+
+\begin{column}{.015\textwidth}\end{column} % Empty spacer column
+
+\end{columns} % End of all the columns in the poster
+
+\end{frame} % End of the enclosing frame
+
+\end{document}
